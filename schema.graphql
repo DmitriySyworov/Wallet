@@ -1,0 +1,38 @@
+type Query {
+  ping: String!
+  user(name: String!): User
+}
+type User {
+  name: String!
+  accounts: [Account!]!
+  monthlyStats: [MonthlyStat!]!
+}
+type Account {
+  id: Int!
+  currency: String!
+  balance: String!
+  available: String!
+  transactions: [Transaction!]!
+}
+type Transaction {
+  id: Int!
+  amount: String!
+  createdAt: String!
+  status: String!
+}
+type MonthlyStat {
+  month: String!
+  currency: String!
+  income: String!
+  expense: String!
+  count: Int!
+}
+type Mutation {
+  deposit(accountId: Int!, amount: String!, requestId: ID!): Receipt!
+  withdraw(accountId: Int!, amount: String!, requestId: ID!): Receipt!
+  transfer(fromId: Int!, toId: Int!, amount: String!, requestId: ID!): Receipt!
+}
+type Receipt {
+  id: Int!
+  amount: String!
+}
