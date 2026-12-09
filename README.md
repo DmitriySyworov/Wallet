@@ -7,15 +7,16 @@ GraphQL API кошелька на NestJS, Prisma и PostgreSQL. nginx распр
 
 ### Запуск
 
+Для локального запуска нужен Docker с Compose v2. Compose подставит демонстрационные настройки автоматически. Если хотите задать свои значения, перед запуском выполните `cp -n .env.example .env` и отредактируйте `.env`. Используйте URL-безопасный пароль PostgreSQL.
+
 ```sh
-make up                       # или docker compose up --build
+make up                       # или docker compose up --build -d
 docker compose ps             # обе реплики app должны быть healthy
 curl http://127.0.0.1:3000/ready
 make test                     # интеграционные тесты на запущенном стенде
-make down                     # остановка с сохранением базы
 ```
 
-Понадобится Docker с Compose v2. При первом запуске Compose соберёт образы, применит миграции и загрузит демонстрационные данные. Адрес API по умолчанию — `http://127.0.0.1:3000/graphql`. Порт задаётся через `WALLET_PORT`. Для собственного окружения скопируйте `.env.example` в `.env` и задайте токен оператора и пароль PostgreSQL. Пароль входит в строку подключения, поэтому используйте URL-безопасные символы.
+При первом запуске Compose соберёт образы, применит миграции и загрузит демонстрационные данные. Адрес API по умолчанию — `http://127.0.0.1:3000/graphql`. Порт задаётся через `WALLET_PORT`.
 
 ### Получение баланса
 
@@ -63,15 +64,16 @@ A NestJS GraphQL wallet with PostgreSQL, Prisma and two stateless API replicas b
 
 ### Run
 
+Local startup requires Docker with Compose v2. Compose supplies demo settings by default. To customize them, run `cp -n .env.example .env` before startup and edit `.env`. Use a URL-safe PostgreSQL password.
+
 ```sh
-make up                       # or docker compose up --build
+make up                       # or docker compose up --build -d
 docker compose ps             # two healthy app containers
 curl http://127.0.0.1:3000/ready
 make test                     # integration tests on the running demo stack
-make down                     # stop containers and preserve the database
 ```
 
-Docker with Compose v2 is required. The first startup builds the images and migrates the database, including the template fixtures. The local endpoint is http://127.0.0.1:3000/graphql. Set WALLET_PORT to change the host port. The local credential is shared by trusted operators. Copy `.env.example` to `.env` and replace the demo credentials before deployment. Use a URL-safe PostgreSQL password in Compose.
+The first startup builds the images and migrates the database, including the template fixtures. The local endpoint is `http://127.0.0.1:3000/graphql`. Set `WALLET_PORT` to change the host port.
 
 ### Read a wallet
 
