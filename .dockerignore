@@ -1,0 +1,8 @@
+.git
+.idea
+.wallet-work
+node_modules
+dist
+src/generated
+.env
+*.tsbuildinfo
